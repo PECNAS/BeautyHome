@@ -1,0 +1,143 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+	ViewData["TItle"] = "Каталог Мастеров";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/catalog.css" asp-append-version="true" />
+
+<div class="catalog-header">
+    <div class="search-box">
+        <input type="text" placeholder="Поиск мастера по имени, услуге или району...">
+    </div>
+
+    <div class="filters">
+        <select class="filter-select" id="service-filter">
+            <option value="all">Все услуги</option>
+            <option value="manicure">Маникюр</option>
+            <option value="pedicure">Педикюр</option>
+            <option value="cosmetology">Косметология</option>
+            <option value="hair">Парикмахерские услуги</option>
+            <option value="massage">Массаж</option>
+            <option value="makeup">Визаж</option>
+            <option value="eyebrows">Брови/Ресницы</option>
+        </select>
+
+        <select class="filter-select" id="district-filter">
+            <option value="all">Все районы</option>
+            <option value="central">Центральный</option>
+            <option value="north">Северный</option>
+            <option value="south">Южный</option>
+            <option value="west">Западный</option>
+            <option value="east">Восточный</option>
+        </select>
+
+        <select class="filter-select" id="sort-filter">
+            <option value="rating">По рейтингу</option>
+            <option value="price-low">По цене (сначала дешевые)</option>
+            <option value="price-high">По цене (сначала дорогие)</option>
+            <option value="reviews">По количеству отзывов</option>
+            <option value="experience">По опыту работы</option>
+        </select>
+
+        <button class="btn btn-outline" id="reset-filters">
+            <i class="fas fa-redo-alt"></i> Сбросить
+        </button>
+    </div>
+</div>
+
+<!-- Дополнительные фильтры -->
+<div class="advanced-filters">
+    <div class="filter-tags">
+        <span class="filter-tag active">
+            Все мастера <i class="fas fa-times"></i>
+        </span>
+        <span class="filter-tag">
+            Высокий рейтинг (4.5+) <i class="fas fa-times"></i>
+        </span>
+        <span class="filter-tag">
+            Онлайн сейчас <i class="fas fa-times"></i>
+        </span>
+        <span class="filter-tag">
+            Новые мастера <i class="fas fa-times"></i>
+        </span>
+    </div>
+
+    <div class="price-range-filter">
+        <h4>Ценовой диапазон:</h4>
+        <div class="range-slider">
+            <input type="range" min="500" max="10000" value="500" class="slider" id="price-min">
+            <input type="range" min="500" max="10000" value="10000" class="slider" id="price-max">
+        </div>
+        <div class="price-values">
+            <span id="min-price-display">500 ₽</span> -
+            <span id="max-price-display">10 000 ₽</span>
+        </div>
+    </div>
+</div>
+
+<div class="site-section" id="popular">
+	<div class="site-section normal-indent">
+		<div class="section-title">
+			<span>Услуги и цены</span>
+		</div>
+
+		<div id="popular-masters-table">
+			@for (int i = 0; i < ViewBag.masters.Count / 3; i++)
+			{
+				<div class="three-card-row">
+					@try {
+						@for (int j = 0; j < 3; j++)
+						{
+							Master master = ViewBag.masters[i * 3 + j];
+							//Master master = ViewBag.Masters[0];
+							<div class="card">
+								<div class="top-side">
+									<div class="logo-container">
+										<img src="~/imgs/card-avatar.png" alt="">
+									</div>
+								</div>
+								<div class="bottom-side">
+									<div class="name-container">
+										<span>@master.FullName</span>
+									</div>
+									<div class="rate-container">
+										<!--<span>★ @master.Rating (127)</span>-->
+										<span>★ @master.Rating</span>
+									</div>
+									<div class="profile-container">
+										<span>
+											@master.Specialization
+										</span>
+									</div>
+									<div class="location-container">
+										<span>@master.Region</span>
+									</div>
+									<div class="price-container">
+										<span>
+											от @ViewBag.prices[i * 3 + j] ₽
+										</span>
+									</div>
+									<div class="reserve-button-container">
+										<a href="/Catalog/Detail?master_id=@master.Id">
+											<button class="reserve">
+												Забронировать
+											</button>
+										</a>
+									</div>
+								</div>
+							</div>
+						}
+					} catch { }
+				</div>
+			}
+		</div>
+		@* <div class="section-button">
+			<div class="btn-container">
+				<button>Смотреть всех мастеров</button>
+			</div>
+		</div> *@
+	</div>
+</div>

@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>BeautyHome - @ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true">
+	<!--<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />-->
+</head>
+<body>
+	<header>
+		<div class="header-container">
+			<a href="/" class="logo">
+				<span id="logo-first">
+					Beauty
+				</span>
+				<span id="logo-second">
+					Home
+				</span>
+			</a>
+
+			<nav class="main-header-nav">
+				<a href="/" class="active">
+					Главная
+				</a>
+
+				<a href="/Catalog">
+					Каталог мастеров
+				</a>
+
+				<a href="/Profile#bookings">
+					Мои бронирования
+				</a>
+
+				<a href="/Favorites">
+					Избранное
+				</a>
+			</nav>
+
+			<div class="auth-button">
+				<a href="/User" id="user-avatar" title="Личный кабинет">ВР</a>
+			</div>
+		</div>
+	</header>
+    <main>
+        @RenderBody()
+    </main>
+
+	<footer>
+		<div class="footer-section">
+			<div class="footer-title">
+				<span>BeautyHome</span>
+			</div>
+			<div class="footer-subtitle">
+				<span>Адаптивная платформа для онлайн бронирования услуш beauty-мастеров на дом. Удобно, безопасно, надёжно.</span>
+			</div>
+		</div>
+		<div class="footer-section">
+			<div class="footer-cols">
+				<div class="footer-column">
+					<div class="column-title">
+						<span>Контакты</span>
+					</div>
+					<div class="column-content-container">
+						<div class="column-content">
+							<span>support@beautyhome.ru</span>
+						</div>
+						<div class="column-content">
+							<span>+7 (495) 123-45-67</span>
+						</div>
+						<div class="column-content">
+							<span>Казань, ул. Большая красная, д. 55</span>
+						</div>
+					</div>
+				</div>
+				<div class="footer-column">
+					<div class="column-title">
+						<span>Навигация</span>
+					</div>
+					<div class="column-content-container">
+						<div class="column-content">
+							<a href="#">Главная</a>
+						</div>
+						<div class="column-content">
+							<a href="#">Каталог мастеров</a>
+						</div>
+						<div class="column-content">
+							<a href="#">Личный кабинет</a>
+						</div>
+						<div class="column-content">
+							<a href="#">Избранное</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

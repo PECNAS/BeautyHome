@@ -1,0 +1,391 @@
+
+.card {
+	background-color: #FDFCFA;
+	border: 2px solid #F0E6D6;
+	border-radius: .8vw;
+	box-shadow: 0px 0px 100vw 10vw rgba(240, 230, 214, .25);
+}
+
+
+#hero {
+	height: 90vh;
+	padding-top: 4vh;
+	background: -webkit-linear-gradient(135deg, rgb(240, 230, 214), rgb(253, 252, 250));
+	background: -moz-linear-gradient(135deg, rgb(240, 230, 214), rgb(253, 252, 250));
+	background: linear-gradient(135deg, rgb(240, 230, 214), rgb(253, 252, 250));
+}
+
+#hero-left {
+	width: 50%;
+	padding-top: 4vh;
+}
+
+.hero-title {
+	width: 38vw;
+	span {
+		font-family: "Cormorant";
+		font-weight: 500;
+		font-size: 4.6vw;
+		color: #101B10;
+
+		line-height: 1;
+	}
+}
+
+.hero-text {
+	width: 26vw;
+	margin-top: 2vh;
+	span {
+		font-family: "Nunito";
+		font-weight: 400;
+		font-size: 1.2vw;
+		color: #4A7863;
+	}
+}
+
+.hero-buttons {
+	margin-top: 6vh;
+	width: 35vw;
+	display: flex;
+
+	button {
+		font-size: 1.25vw;
+		font-weight: 400;
+		font-family: "Nunito";
+		border-radius: .8vw;
+		padding: 2vh 2vw 2vh 2vw;
+
+		transition: .3s all;
+		/*width: 30%;*/
+		/*margin-left: auto;*/
+		/*margin-right: auto;*/
+	}
+
+	button:first-child {
+		margin-right: .6vw;
+	}
+
+	button:active {
+		scale: 1.02;
+	}
+}
+
+#find-master {
+	background-color: #4A7863;
+	color: #FFFFFF;
+	border: 1px solid #4A7863;
+}
+
+#find-master:hover {
+	cursor: pointer;
+	background-color: transparent;
+	color: #4A7863;
+}
+
+#how-it-work {
+	background-color: transparent;
+	border: 1px solid #4A7863;
+	color: #4A7863;
+}
+
+#how-it-work:hover {
+	cursor: pointer;
+	background-color: #4A7863;
+	color: #FFFFFF;
+}
+
+
+
+#hero-right {
+	width: 50%;
+	padding-top: 4vh;
+}
+
+#hero-img-container {
+	width: 40vw;
+	margin-left: auto;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+}
+
+
+.section-title-container {
+	margin-top: 4vh;
+
+	text-align: center;
+	justify-content: center;
+	align-content: center;
+	align-items: center;
+	align-self: center;
+}
+
+.section-title {
+	span {
+		font-family: "Cormorant";
+		font-size: 3vw;
+		color: #101B10;
+	}
+}
+
+.section-subtitle {
+	span {
+		font-family: "Nunito";
+		font-size: 1.25vw;
+		color: #4A7863;
+	}
+}
+
+.section-line {
+	border: none;
+	outline: none;
+
+	height: 2px;
+	width: 10vw;
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: .5vh;
+
+	color: #E9967A;
+	background-color: #E9967A;
+	border-radius: .8vw;
+}
+
+#how-it-work-table {
+	margin-top: 4vh;
+	width: 60vw;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.search-logo {
+	background-image: url('data:image/svg+xml;utf8,<svg fill="%234A7863" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>');
+}
+
+.calendar-logo {
+	background-image: url('data:image/svg+xml;utf8,<svg fill="%234A7863" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M436 160H12c-6.627 0-12-5.373-12-12v-36c0-26.51 21.49-48 48-48h48V12c0-6.627 5.373-12 12-12h40c6.627 0 12 5.373 12 12v52h128V12c0-6.627 5.373-12 12-12h40c6.627 0 12 5.373 12 12v52h48c26.51 0 48 21.49 48 48v36c0 6.627-5.373 12-12 12zM12 192h424c6.627 0 12 5.373 12 12v260c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48V204c0-6.627 5.373-12 12-12zm333.296 95.947l-28.169-28.398c-4.667-4.705-12.265-4.736-16.97-.068L194.12 364.665l-45.98-46.352c-4.667-4.705-12.266-4.736-16.971-.068l-28.397 28.17c-4.705 4.667-4.736 12.265-.068 16.97l82.601 83.269c4.667 4.705 12.265 4.736 16.97.068l142.953-141.805c4.705-4.667 4.736-12.265.068-16.97z"/></svg>');
+}
+
+.home-logo {
+	background-image: url('data:image/svg+xml;utf8,<svg fill="%234A7863" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M280.37 148.26L96 300.11V464a16 16 0 0 0 16 16l112.06-.29a16 16 0 0 0 15.92-16V368a16 16 0 0 1 16-16h64a16 16 0 0 1 16 16v95.64a16 16 0 0 0 16 16.05L464 480a16 16 0 0 0 16-16V300L295.67 148.26a12.19 12.19 0 0 0-15.3 0zM571.6 251.47L488 182.56V44.05a12 12 0 0 0-12-12h-56a12 12 0 0 0-12 12v72.61L318.47 43a48 48 0 0 0-61 0L4.34 251.47a12 12 0 0 0-1.6 16.9l25.5 31A12 12 0 0 0 45.15 301l235.22-193.74a12.19 12.19 0 0 1 15.3 0L530.9 301a12 12 0 0 0 16.9-1.6l25.5-31a12 12 0 0 0-1.7-16.93z"/></svg>');
+}
+
+.star-logo {
+	background-image: url('data:image/svg+xml;utf8,<svg fill="%234A7863" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.3 23.2 46 46.4 33.7L288 439.6l130.7 68.7c23.2 12.2 50.9-7.4 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"/></svg>');
+}
+
+.two-card-row {
+	display: flex;
+	margin-bottom: 6vh;
+
+	.card:first-child {
+		margin-right: auto;
+	}
+
+	.card {
+		width: 42%;
+		height: auto;
+
+		padding: 3vh 1vw 8vh 1vw;
+
+		background-color: #FDFCFA;
+		border: 2px solid #F0E6D6;
+		border-radius: .8vw;
+		box-shadow: 0px 0px 100vw 10vw rgba(240, 230, 214, .25);
+
+		.card-logo {
+			width: 5vw;
+			height: 5vw;
+			margin-left: auto;
+			margin-right: auto;
+
+			border-radius: 100%;
+			background-color: #F0E6D6;
+
+			background-size: 50%;
+			background-position: center;
+			background-repeat: no-repeat;
+
+			img {
+				width: 2.5vw;
+				height: auto;
+				object-fit: contain;
+
+				margin-top: 1vw;
+			}
+		}
+
+		.card-title {
+			margin-left: auto;
+			margin-right: auto;
+			text-align: center;
+			margin-top: 3vh;
+
+			span {
+				font-family: "Cormorant";
+				font-size: 2.05vw;
+				font-weight: 300;
+				color: #101B10;
+			}
+		}
+
+		.card-description {
+			width: 75%;
+			margin-left: auto;
+			margin-right: auto;
+			text-align: center;
+			margin-top: 5vh;
+
+			span {
+				font-family: "Nunito";
+				font-size: 1vw;
+				font-weight: 600;
+				color: #4A7863;
+			}
+		}
+	}
+}
+
+
+#popular-masters-table {
+	width: 100%;
+	height: auto;
+}
+
+.three-card-row {
+	display: flex;
+
+	.card {
+		width: 28%;
+		margin-top: 6vh;
+		margin-right: auto;
+		margin-left: auto;
+		
+
+		.top-side {
+			height: 15vh;
+			width: 100%;
+			text-align: center;
+			background-color: #F0E6D6;
+
+			.logo-container {
+				width: 5vw;
+				height: 5vw;
+
+				margin-left: auto;
+				margin-right: auto;
+				padding-top: 2.5vh;
+
+				img {
+					width: 100%;
+					height: 100%;
+				}
+			}
+		}
+
+		.bottom-side {
+			border-radius: .8vw;
+			padding: 3vh 1.8vw 3vh 1.8vw;
+
+			.name-container {
+				span {
+					font-family: "Cormorant";
+					font-size: 2.5vw;
+					color: #101B10;
+				}
+			}
+
+			.rate-container {
+				margin-bottom: 2vh;
+				span {
+					font-family: "Nunito";
+					font-size: 1vw;
+					color: #E9967A;
+				}
+			}
+
+			.profile-container, .location-container {
+				span {
+					font-family: "Nunito";
+					font-size: 1vw;
+					color: #4A7863;
+				}
+			}
+
+			.price-container {
+				margin-top: 2vh;
+				span {
+					font-family: "Cormorant";
+					font-weight: 700;
+					font-size: 1.35vw;
+				}
+			}
+
+			.reserve-button-container {
+				width: 100%;
+				margin-top: 2vh;
+				text-align: center;
+				align-items: center;
+
+				button {
+					background-color: transparent;
+					border: 1px solid #4A7863;
+					border-radius: .8vw;
+					width: 100%;
+					height: 5vh;
+
+					font-family: "Nunito";
+					font-size: 1vw;
+					color: #4A7863;
+				}
+
+				button:hover {
+					background-color: #4a7863;
+					color: #FFFFFF;
+				}
+
+				button:active {
+				}
+			}
+		}
+	}
+}
+
+.section-button {
+	width: 100%;
+	margin-top: 4vh;
+	text-align: center;
+	justify-content: center;
+	align-items: center;
+}
+
+.btn-container {
+	width: 16vw;
+	height: 5vh;
+
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.btn-container button {
+	width: 100%;
+	height: 100%;
+
+	background-color: #4A7863;
+	color: #FFFFFF;
+	font-style: "Nunito";
+	font-size: 1vw;
+	font-weight: 400;
+	border-radius: .6vw;
+}
+
+.btn-container button:hover {
+	background-color: #396752;
+}
+
+.btn-container button:active {
+	background-color: #5b8974;
+}

@@ -1,0 +1,125 @@
+﻿.login-container {
+    background-color: #FDFCFA;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 2vh 1vw;
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-card {
+    width: 36vw;
+    padding: 5vh 4vw;
+    background-color: #FDFCFA;
+    border: 2px solid #F0E6D6;
+    border-radius: 0.8vw;
+    box-shadow: 0 0 40px rgba(240, 230, 214, 0.3);
+}
+
+.login-title {
+    text-align: center;
+    margin-bottom: 4vh;
+}
+
+    .login-title span {
+        font-family: "Cormorant", serif;
+        font-size: 2.8vw;
+        font-weight: 500;
+        color: #101B10;
+    }
+
+.input-group {
+    margin-bottom: 2.5vh;
+    position: relative;
+}
+
+    .input-group label {
+        display: block;
+        font-family: "Nunito", sans-serif;
+        font-size: 1vw;
+        font-weight: 600;
+        color: #101B10;
+        margin-bottom: 0.8vh;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 1.3vh 1vw;
+        font-family: "Nunito", sans-serif;
+        font-size: 1vw;
+        color: #101B10;
+        background-color: #FDFCFA;
+        border: 1px solid #F0E6D6;
+        border-radius: 0.6vw;
+        box-sizing: border-box;
+    }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4A7863;
+            box-shadow: 0 0 0 0.15vw rgba(74, 120, 99, 0.2);
+        }
+
+.toggle-password {
+    position: absolute;
+    right: 1vw;
+    top: 5vh;
+    background: none;
+    border: none;
+    color: #E9967A;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.9vw;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.error-message {
+    display: none;
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 1vh 1.2vw;
+    border-radius: 0.6vw;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.95vw;
+    margin-bottom: 2vh;
+    border: 1px solid #f5c6cb;
+}
+
+.submit-button {
+    width: 100%;
+    height: 5vh;
+    background-color: #4A7863;
+    color: #FFFFFF;
+    font-family: "Nunito", sans-serif;
+    font-size: 1.1vw;
+    font-weight: 700;
+    border: none;
+    border-radius: 0.8vw;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+    .submit-button:hover {
+        background-color: #396752;
+    }
+
+/* Адаптив */
+@media (max-width: 48vw) {
+    .login-card {
+        width: 85vw;
+        padding: 6vh 5vw;
+    }
+
+    .login-title span {
+        font-size: 4.5vw;
+    }
+
+    .input-group input,
+    .input-group label,
+    .toggle-password,
+    .submit-button {
+        font-size: 1.4vw;
+    }
+}

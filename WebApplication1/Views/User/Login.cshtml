@@ -1,0 +1,35 @@
+﻿@*
+*@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Вход в систему";
+}
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-title"><span>Войти в аккаунт</span></div>
+
+        <div class="error-message" id="error-message">
+            Неверный login или пароль.
+        </div>
+
+        <form id="login-form" asp-controller="User" asp-action="Login" method="post">
+            <div class="input-group">
+                <label for="login">Логин</label>
+                <input type="login" id="login" name="Login" required />
+            </div>
+
+            <div class="input-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="Password" required />
+                <button type="button" class="toggle-password" id="toggle-password">Показать</button>
+            </div>
+
+            <button type="submit" class="submit-button">Войти</button>
+        </form>
+    </div>
+</div>
+
+<script type="text/javascript" src="~/js/login.js"></script>

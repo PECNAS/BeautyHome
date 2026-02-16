@@ -1,0 +1,301 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["TItle"] = "Профиль";
+}
+
+<link rel="stylesheet" asp-append-version="true" href="~/css/profile.css"/>
+
+<div class="account-container">
+    <aside class="account-sidebar">
+        <div class="user-info-sidebar">
+            <div class="user-avatar-large">
+                ИИ
+            </div>
+            <h3 class="serif-font">Иван Иванов</h3>
+            <p class="user-email">ivan.ivanov@example.com</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="account.html"><i class="fas fa-user-circle"></i> Профиль</a></li>
+                <li><a href="account-bookings.html"><i class="fas fa-calendar-check"></i> Мои бронирования</a></li>
+                <li><a href="#"><i class="fas fa-question-circle"></i> Помощь</a></li>
+                <li><a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Выйти</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="account-content">
+        <div class="content-header">
+            <h1 class="serif-font">Мои бронирования</h1>
+            <p>Управляйте своими заказами и записывайтесь на новые услуги</p>
+        </div>
+
+        <div class="bookings-filters">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">Все</button>
+                <button class="filter-tab" data-filter="upcoming">Предстоящие</button>
+                <button class="filter-tab" data-filter="completed">Завершенные</button>
+                <button class="filter-tab" data-filter="cancelled">Отмененные</button>
+            </div>
+
+            <div class="search-bookings">
+                <input type="text" placeholder="Поиск по мастеру или услуге...">
+                <button class="btn btn-outline">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="bookings-stats">
+            <div class="stat-card">
+                <div class="stat-icon upcoming">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>3</h3>
+                    <p>Предстоящих</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon completed">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>12</h3>
+                    <p>Завершенных</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>15</h3>
+                    <p>Всего заказов</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bookings-list">
+            <h3 class="serif-font">Предстоящие визиты</h3>
+
+            <div class="booking-card" data-status="upcoming">
+                <div class="booking-header">
+                    <div class="booking-master">
+                        <div class="master-avatar-small">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="master-details">
+                            <h4>Анна Смирнова</h4>
+                            <p>Маникюр + покрытие гель-лаком</p>
+                        </div>
+                    </div>
+                    <div class="booking-status status-confirmed">Подтверждено</div>
+                </div>
+
+                <div class="booking-details">
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <i class="far fa-calendar"></i>
+                            <div>
+                                <strong>Дата и время</strong>
+                                <p>15 ноября 2023, 14:00 - 15:30</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Адрес</strong>
+                                <p>ул. Примерная, д. 10, кв. 25</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-wallet"></i>
+                            <div>
+                                <strong>Стоимость</strong>
+                                <p>2 200 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-edit"></i> Изменить
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-times"></i> Отменить
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-comment"></i> Написать мастеру
+                    </button>
+                </div>
+            </div>
+
+            <div class="booking-card" data-status="upcoming">
+                <div class="booking-header">
+                    <div class="booking-master">
+                        <div class="master-avatar-small">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="master-details">
+                            <h4>Елена Петрова</h4>
+                            <p>Стрижка и укладка</p>
+                        </div>
+                    </div>
+                    <div class="booking-status status-pending">Ожидает подтверждения</div>
+                </div>
+
+                <div class="booking-details">
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <i class="far fa-calendar"></i>
+                            <div>
+                                <strong>Дата и время</strong>
+                                <p>18 ноября 2023, 11:00 - 12:00</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Адрес</strong>
+                                <p>ул. Примерная, д. 10, кв. 25</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-wallet"></i>
+                            <div>
+                                <strong>Стоимость</strong>
+                                <p>1 800 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-edit"></i> Изменить
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-times"></i> Отменить
+                    </button>
+                    <button class="btn btn-primary" disabled>
+                        <i class="fas fa-comment"></i> Подтверждение ожидается
+                    </button>
+                </div>
+            </div>
+
+            <h3 class="serif-font" style="margin-top: 50px;">История заказов</h3>
+
+            <div class="booking-card" data-status="completed">
+                <div class="booking-header">
+                    <div class="booking-master">
+                        <div class="master-avatar-small">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="master-details">
+                            <h4>Мария Иванова</h4>
+                            <p>Чистка лица и массаж</p>
+                        </div>
+                    </div>
+                    <div class="booking-status status-completed">Завершено</div>
+                </div>
+
+                <div class="booking-details">
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <i class="far fa-calendar"></i>
+                            <div>
+                                <strong>Дата</strong>
+                                <p>5 ноября 2023</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-wallet"></i>
+                            <div>
+                                <strong>Стоимость</strong>
+                                <p>2 500 ₽</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Ваша оценка</strong>
+                                <p>★★★★★ 5.0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-redo"></i> Повторить заказ
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-comment"></i> Оставить отзыв
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-file-invoice"></i> Чек
+                    </button>
+                </div>
+            </div>
+
+            <div class="booking-card" data-status="cancelled">
+                <div class="booking-header">
+                    <div class="booking-master">
+                        <div class="master-avatar-small">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="master-details">
+                            <h4>Ольга Кузнецова</h4>
+                            <p>Вечерний макияж</p>
+                        </div>
+                    </div>
+                    <div class="booking-status status-cancelled">Отменено</div>
+                </div>
+
+                <div class="booking-details">
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <i class="far fa-calendar"></i>
+                            <div>
+                                <strong>Дата</strong>
+                                <p>25 октября 2023</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Причина отмены</strong>
+                                <p>Изменение планов клиента</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-redo"></i> Забронировать снова
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" id="empty-bookings" style="display: none;">
+            <div class="empty-icon">
+                <i class="far fa-calendar-times"></i>
+            </div>
+            <h3 class="serif-font">Нет бронирований</h3>
+            <p>У вас еще нет запланированных визитов. Найдите подходящего мастера и забронируйте первую услугу!</p>
+            <a href="catalog.html" class="btn btn-primary">
+                <i class="fas fa-search"></i> Найти мастера
+            </a>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="~/js/profile.js"></script>

@@ -1,0 +1,191 @@
+﻿@*
+*@
+@{
+	ViewData["Title"] = "Главная";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+<div class="site-section" id="hero">
+	<div class="site-section normal-indent two-sides">
+		<div id="hero-left">
+			<div class="hero-title">
+				<span>
+					Красота и уход <br>
+					в комфорте вашего<br>
+					дома
+				</span>
+			</div>
+			<div class="hero-text">
+				<span>
+					Первая адаптивная платформа для онлайн-бронирования услуг beauty-мастеров с выездом на дом. Найдите проверенного специалиста и забронируйте удобное время за минуты.
+				</span>
+			</div>
+			<div class="hero-buttons">
+				<button id="find-master" onclick="ScrollToMasters()">
+					Найти мастера
+				</button>
+				<button id="how-it-work" onclick="ScrollToHIT()">Как это работает</button>
+			</div>
+		</div>
+		<div id="hero-right">
+			<div id="hero-img-container">
+				<img src="~/imgs/hero-image.png" alt="">
+			</div>
+		</div>
+	</div>
+</div>
+<div class="site-section" id="how-it-work-section">
+	<div class="site-section normal-indent center-position">
+		<div class="section-title-container">
+			<div class="section-title">
+				<span>Как работает платформа?</span>
+			</div>
+			<hr class="section-line">
+			<div class="section-subtitle">
+				<span>Всего 4 простых шага до идеальной услуги</span>
+			</div>
+		</div>
+		<div id="how-it-work-table">
+			<div class="two-card-row">
+				<div class="card">
+					<div class="card-logo search-logo">
+						<!-- <img src="~/imgs/calendar.png" alt=""> -->
+					</div>
+					<div class="card-title">
+						<span>1. Найдите мастера</span>
+					</div>
+					<div class="card-description">
+						<span>Используйте фильтры и поиск, чтобы найти специалиста по нужной услуге, рейтингу и району.</span>
+					</div>
+				</div>
+				<div class="card">
+					<div class="card-logo calendar-logo">
+						<!-- <img src="~/imgs/calendar.png" alt=""> -->
+					</div>
+					<div class="card-title">
+						<span>2. Выберите время</span>
+					</div>
+					<div class="card-description">
+						<span>Забронируйте удобную дату и время в онлайн-календаре мастера. Подтверждение — мгновенно.</span>
+					</div>
+				</div>
+			</div>
+			<div class="two-card-row">
+				<div class="card">
+					<div class="card-logo home-logo">
+						<!-- <img src="~/imgs/calendar.png" alt=""> -->
+					</div>
+					<div class="card-title">
+						<span>3. Придите к мастеру</span>
+					</div>
+					<div class="card-description">
+						<span>Приедьте к мастеру в назначенное время, а вас встретят со всеми необходимыми материалами и инструментами.</span>
+					</div>
+				</div>
+				<div class="card">
+					<div class="card-logo star-logo">
+						<!-- <img src="~/imgs/calendar.png" alt=""> -->
+					</div>
+					<div class="card-title">
+						<span>4. Оцените сервис</span>
+					</div>
+					<div class="card-description">
+						<span>После услуги оставьте отзыв и оценку мастеру. Это поможет другим пользователям в выборе.</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="site-section" id="popular">
+	<div class="site-section normal-indent">
+		<div class="section-title-container">
+			<div class="section-title">
+				<span>Популярные мастера</span>
+			</div>
+			<hr class="section-line">
+			<div class="section-subtitle">
+				<span>Специалисты с самым высоким рейтингом</span>
+			</div>
+		</div>
+		@{
+			<div id="popular-masters-table">
+				@for (int i = 0; i < 2; i++)
+				{
+					<div class="three-card-row">
+						@for (int j = 0; j < 3; j++)
+						{
+							Master master = ViewBag.masters[i * 3 + j];
+							//Master master = ViewBag.Masters[0];
+							<div class="card">
+								<div class="top-side">
+									<div class="logo-container">
+										<img src="~/imgs/card-avatar.png" alt="">
+									</div>
+								</div>
+								<div class="bottom-side">
+									<div class="name-container">
+										<span>@master.FullName</span>
+									</div>
+									<div class="rate-container">
+										<!--<span>★ @master.Rating (127)</span>-->
+										<span>★ @master.Rating</span>
+									</div>
+									<div class="profile-container">
+										<span>
+											@master.Specialization
+										</span>
+									</div>
+									<div class="location-container">
+										<span>@master.Region</span>
+									</div>
+									<div class="price-container">
+										<span>
+											от 1 500 ₽
+										</span>
+									</div>
+									<div class="reserve-button-container">
+										<a href="/Catalog/Detail?master_id=@master.Id">
+											<button class="reserve">
+												Забронировать
+											</button>
+										</a>
+									</div>
+								</div>
+							</div>
+						}
+					</div>
+				}
+			</div>
+		}
+		<div class="section-button">
+			<div class="btn-container">
+				<button>Смотреть всех мастеров</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	function ScrollToHIT() {
+		const block = document.querySelector("#how-it-work-section");
+		block.scrollIntoView(
+			{
+				behavior: "smooth",
+				block: "center"
+			}
+		);
+	}
+
+	function ScrollToMasters() {
+		const block = document.querySelector("#popular-masters-table")
+		block.scrollIntoView(
+			{
+				behavior: "smooth",
+				block: "center"
+			}
+		)
+	}
+</script>

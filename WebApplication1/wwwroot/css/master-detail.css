@@ -1,0 +1,464 @@
+#hero {
+	background-color: #EADECB;
+	height: 45vh;
+
+}
+
+.hero-container {
+	width: 100%;
+	height: 100%;
+
+	display: flex;
+	align-items: center;
+
+}
+
+.avatar-container {
+	width: 13vw;
+	height: 100%;
+
+	display: flex;
+	align-items: center;
+
+	margin-right: 4vw;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+}
+
+.master-info {
+	display: flex;
+	flex-direction: column;
+	
+}
+
+.top-section {
+	display: flex;
+	flex-direction: column;
+}
+
+.top-container {
+	width: 100%
+}
+
+.name-container {
+	margin-bottom: 3vh;
+	span {
+		font-family: "Cormorant";
+		font-weight: 500;
+		font-size: 4vw;
+		color: #101B10;
+	}
+}
+
+.rating-container {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+
+	margin-bottom: 3vh;
+
+	button {
+		width: 1.6vw;
+		height: 1.6vw;
+		margin-left: 1vw;
+
+		background-color: transparent;
+		background-image: url('data:image/svg+xml;utf8,<svg fill="%23E9967A" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M458.4 64.3C400.6 15.7 311.3 23 256 79.3 200.7 23 111.4 15.6 53.6 64.3-21.6 127.6-10.6 230.8 43 285.5l175.4 178.7c10 10.2 23.4 15.9 37.6 15.9 14.3 0 27.6-5.6 37.6-15.8L469 285.6c53.5-54.7 64.7-157.9-10.6-221.3zm-23.6 187.5L259.4 430.5c-2.4 2.4-4.4 2.4-6.8 0L77.2 251.8c-36.5-37.2-43.9-107.6 7.3-150.7 38.9-32.7 98.9-27.8 136.5 10.5l35 35.7 35-35.7c37.8-38.5 97.8-43.2 136.5-10.6 51.1 43.1 43.5 113.9 7.3 150.8z"/></svg>');
+		background-repeat: no-repeat;
+		background-size: 100%;
+	}
+
+	button:hover {
+		 background-image: url('data:image/svg+xml;utf8,<svg fill="%23E9967A" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"/></svg>');
+	}
+
+	span {
+		font-family: "Nunito";
+		font-size: 1.2vw;
+		font-weight: 600;
+		color: #E9967A;
+	}
+}
+
+.top-container {
+	font-family: "Nunito";
+	font-size: 1vw;
+	font-weight: 400;
+	color: #101B10;
+
+	position: relative;
+}
+
+.top-container span::before {
+	content: " "; 
+	background-repeat: no-repeat;
+	background-position: center;
+	position: absolute;
+	top: .4vh;
+	left: -1.2vw;
+	width: 1vw;
+	height: 1vw;
+}
+
+.location-container span::before {
+	background-image: url('data:image/svg+xml;utf8,<svg fill="%234A7863" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"/></svg>');
+}
+
+.exp-container span::before {
+	background-image: url('data:image/svg+xml;utf8,<svg fill="%234A7863" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M320 336c0 8.84-7.16 16-16 16h-96c-8.84 0-16-7.16-16-16v-48H0v144c0 25.6 22.4 48 48 48h416c25.6 0 48-22.4 48-48V288H320v48zm144-208h-80V80c0-25.6-22.4-48-48-48H176c-25.6 0-48 22.4-48 48v48H48c-25.6 0-48 22.4-48 48v80h512v-80c0-25.6-22.4-48-48-48zm-144 0H192V96h128v32z"/></svg>');
+}
+
+.education-container span::before {
+	background-image: url('data:image/svg+xml;utf8,<svg fill="%234A7863" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M622.34 153.2L343.4 67.5c-15.2-4.67-31.6-4.67-46.79 0L17.66 153.2c-23.54 7.23-23.54 38.36 0 45.59l48.63 14.94c-10.67 13.19-17.23 29.28-17.88 46.9C38.78 266.15 32 276.11 32 288c0 10.78 5.68 19.85 13.86 25.65L20.33 428.53C18.11 438.52 25.71 448 35.94 448h56.11c10.24 0 17.84-9.48 15.62-19.47L82.14 313.65C90.32 307.85 96 298.78 96 288c0-11.57-6.47-21.25-15.66-26.87.76-15.02 8.44-28.3 20.69-36.72L296.6 284.5c9.06 2.78 26.44 6.25 46.79 0l278.95-85.7c23.55-7.24 23.55-38.36 0-45.6zM352.79 315.09c-28.53 8.76-52.84 3.92-65.59 0l-145-44.55L128 384c0 35.35 85.96 64 192 64s192-28.65 192-64l-14.21-113.47-145.44 44.56z"/></svg>');
+}
+
+.bottom-section {
+	padding-left: .5vw;
+	margin-top: 4vh;
+}
+
+.flex-container {
+	display: flex;
+	flex-direction: row;
+}
+
+.flex-element {
+	text-align: center;
+	color: #4A7863;
+	font-family: "Nunito";
+	margin-right: 2vw;
+
+	span:first-child {
+		font-size: 3vw;
+		font-weight: 600;
+	}
+
+	span:last-child {
+		font-size: 1.25vw;
+		font-weight: 400;
+	}
+}
+
+#about {
+	margin-top: 4vh;
+}
+
+.section-title {
+	width: 100%;
+	text-align: left;
+	span {
+		font-family: "Cormorant";
+		font-size: 3vw;
+		font-weight: 500;
+		color: #101b10;
+	}
+}
+
+.about-text {
+	width: 60%;
+	margin-top: 1vh;
+	span {
+		font-family: "Nunito";
+		font-weight: 400;
+		font-size: 1vw;
+	}
+}
+
+#price {
+	margin-top: 4vh;
+}
+
+#price-table {
+	width: 40vw;
+	margin-top: 2vh;
+	padding: 3vh 1vw;
+
+	background-color: #FDFCFA;
+	border: 2px solid #F0E6D6;
+	border-radius: .8vw;
+	box-shadow: 0px 0px 100vw 10vw rgba(240, 230, 214, .25);
+
+	display: flex;
+	flex-direction: column;
+
+	.row {
+		width: 100%;
+		margin-bottom: 2.5vh;
+
+		.row-content {
+			display: flex;
+			width: 100%;
+			height: 100%;
+
+			border-bottom: 1px solid rgba(233, 150, 122, .35);
+			padding-bottom: .9vh;
+
+			.left-section {
+				width: 80%;
+				display: flex;
+				flex-direction: column;
+
+				.serv-title {
+					margin-bottom: 1vh;
+					span {
+						font-family: "Nunito";
+						font-size: 1.25vw;
+						font-weight: 700;
+						clor: #101b01;
+					}
+				}
+
+				.serv-desc {
+					span {
+						font-family: "Nunito";
+						font-size: 1.1vw;
+						font-weight: 400;
+						color: #101B01;
+					}
+				}
+			}
+
+			.right-section {
+				width: 25%;
+				text-align: right;
+				display: flex;
+				flex-direction: column;
+
+				.price-container {
+					span {
+						font-family: "Cormorant";
+						font-weight: 600;
+						font-size: 1.6vw;
+						color: #101B01;
+					}
+				}
+			}
+		}
+	}
+}
+
+
+
+sidebar {
+	position: absolute;
+	right: 4vw;
+	/*top: -80vh;*/
+	top: 60vh;
+
+	height: 55vh;
+	width: 19vw;
+
+	padding: 3vh 2vw;
+
+	background-color: #FDFCFA;
+	border: 2px solid #F0E6D6;
+	border-radius: .8vw;
+	/*box-shadow: 0px 0px 100vw 10vw rgba(240, 230, 214, .25);*/
+}
+
+.sidebar-title {
+	margin-bottom: 2vh;
+
+	span {
+		font-family: "Cormorant";
+		font-size: 2.2vw;
+		font-weight: 500;
+		color: #101B10;
+	}
+}
+
+.sidebar-desc {
+	margin-bottom: 2vh;
+	span {
+		font-family: "Nunito";
+		font-size: 1vw;
+		font-weight: 400;
+		color: #101b01;
+	}
+}
+
+.sidebar-dropdown {
+	margin-bottom: 2vh;
+
+	span {
+		font-family: "Nunito";
+		font-size: 1vw;
+		font-weight: 400;
+		color: #4A7863;
+	}
+}
+
+
+
+.filter-select {
+    padding: 1.296vh 1.042vw;
+    border: 0.185vh solid #F0E6D6;
+    border-radius: 0.926vh;
+    background-color: #FDFCFA;
+    color: #101B10;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 500;
+    font-size: 0.926vw; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 8.333vw;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%234A7863" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 0.781vw center;
+    background-size: 0.833vw; 
+    padding-right: 2.344vw;
+    height: 4.630vh;
+}
+
+.filter-select:hover {
+    border-color: #4A7863;
+    background-color: #FDFCFA;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #4A7863;
+    box-shadow: 0 0 0 0.156vw rgba(74, 120, 99, 0.1);
+}
+
+
+.filter-select option {
+    background-color: #FDFCFA;
+    color: #101B10;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1vw;
+    padding: 1.111vh;
+    height: 3.704vh;
+}
+
+.filter-group {
+    display: flex;
+    gap: 0.781vw; 
+    margin-bottom: 1.852vh; 
+}
+
+
+@media (max-width: 48vw) {
+    .filter-select {
+        min-width: 15.625vw;
+        font-size: 1.111vw;
+        padding: 1.481vh 1.563vw;
+        border-radius: 1.111vh;
+    }
+    
+    .filter-group {
+        flex-direction: column;
+        gap: 0.926vh;
+    }
+}
+
+@media (max-width: 26.042vw) {
+    .filter-select {
+        min-width: 22.917vw;
+        font-size: 1.296vw;
+        padding: 1.852vh 2.083vw;
+    }
+}
+
+.filter-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #F0E6D6;
+}
+
+.filter-select::-webkit-scrollbar {
+    width: 0.521vw;
+}
+
+.filter-select::-webkit-scrollbar-track {
+    background: #F0E6D6;
+    border-radius: 0.463vh;
+}
+
+.filter-select::-webkit-scrollbar-thumb {
+    background: #4A7863;
+    border-radius: 0.463vh;
+}
+
+.filter-select::-webkit-scrollbar-thumb:hover {
+    background: #3a6450;
+}
+
+.sidebar-time-container {
+	margin-bottom: 2vh;
+	span {
+		font-family: "Nunito";
+		font-size: 1vw;
+		font-weight: 500;
+		color: #101b10;
+	}
+
+	span:last-child {
+		font-weight: 700;
+	}
+
+}
+
+.sidebar-button-container {
+	width: 100%;
+	height: 5vh;
+	margin-bottom: 2vh;
+
+	button {
+		width: 100%;
+		height: 100%;
+
+		color: #FFFFFF;
+		border-radius: .8vw;
+		border: none;
+		background-color: #4A7863;
+
+		font-family: "Nunito";
+		font-weight: 700;
+		font-size: 1vw;
+	}
+
+	button:hover {
+		background-color: #396752;
+	}
+
+}
+
+.sidebar-warning {
+	position: relative;
+	width: 90%;
+	margin-left: auto;
+	margin-right: auto;
+	height: auto;
+
+	padding: 2vh 1vw 2vh 1.4vw;
+
+	border-radius: .8vw;
+	border: none;
+	background-color: #F0E6D6;
+
+	span {
+		font-size: 1vw;
+		font-weight: 400;
+		font-family: "Nunito";
+		color: #101b10;
+	}
+
+	span::before {
+		content: " "; 
+		background-repeat: no-repeat;
+		background-position: center;
+		position: absolute;
+		top: 2.45vh;
+		left: .5vw;
+		width: .8vw;
+		height: .8vw;
+		background-image: url('data:image/svg+xml;utf8,<svg fill="%234A7863" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 512"><path d="M20 424.229h20V279.771H20c-11.046 0-20-8.954-20-20V212c0-11.046 8.954-20 20-20h112c11.046 0 20 8.954 20 20v212.229h20c11.046 0 20 8.954 20 20V492c0-11.046-8.954-20-20-20H20c-11.046 0-20-8.954-20-20v-47.771c0-11.046 8.954-20 20-20zM96 0C56.235 0 24 32.235 24 72s32.235 72 72 72 72-32.235 72-72S135.764 0 96 0z"/></svg>');
+	}
+
+}

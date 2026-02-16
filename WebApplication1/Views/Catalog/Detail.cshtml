@@ -1,0 +1,151 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+	ViewData["Title"] = "Информация о мастере";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/master-detail.css" asp-append-version="true" />
+
+<div class="site-section" id="hero">
+	<div class="site-section normal-indent">
+		<div class="hero-container">
+			<div class="avatar-container">
+				<img src="~/imgs/avatar.svg" alt="Аватар">
+			</div>
+			<div class="master-info">
+				<div class="top-section">
+					<div class="name-container">
+						<span>@ViewBag.master.FullName</span>
+					</div>
+					<div class="rating-container">
+						<span>★★★★★ @ViewBag.master.Rating (127 отзывов)</span>
+						<button id="fav-btn">&nbsp;</button>
+					</div>
+					<div class="location-container top-container">
+						<span>@ViewBag.master.Region</span>
+					</div>
+					<div class="exp-container top-container">
+						<span>Опыт работы: @ViewBag.master.Experience</span>
+					</div>
+					<div class="education-container top-container">
+						<span>@ViewBag.master.Education</span>
+					</div>
+				</div>
+				<div class="bottom-section">
+					<div class="flex-container">
+						<div class="flex-element">
+							<span>@ViewBag.completed</span>
+							<br>
+							<span>Выполнено услуг</span>
+						</div>
+						<div class="flex-element">
+							<span>98%</span>
+							<br>
+							<span>Повторных клиентов</span>
+						</div>
+						<div class="flex-element">
+							<span>15-30</span>
+							<br>
+							<span>Минут на дорогу</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="site-section normal-indent" id="about">
+	<div class="section-title">
+		<span>О мастере</span>
+	</div>
+	<div class="about-text">
+		<!--<span>Профессиональный мастер ногтевого сервиса с 8-летним опытом. Специализируюсь на аппаратном маникюре, педикюре и сложном ногтевом дизайне. Использую только качественные материалы премиум-класса. Все инструменты проходят стерилизацию после каждого клиента. Создаю не только красивые, но и здоровые ногти.</span>-->
+		<span>@ViewBag.master.Description</span>
+	</div>
+</div>
+
+<div class="site-section normal-indent" id="price">
+	<div class="section-title">
+		<span>Услуги и цены</span>
+	</div>
+	<div id="price-table">
+		@for (int i = 0; i < ViewBag.services.Count; i++)
+		{
+			MasterService service = ViewBag.services[i];
+			<div class="row">
+				<div class="row-content">
+					<div class="left-section">
+						<div class="serv-title">
+							<span>
+								@service.Name
+							</span>
+						</div>
+						<div class="serv-desc">
+							<span>
+								@service.Description
+							</span>
+						</div>
+					</div>
+					<div class="right-section">
+						<div class="price-container">
+							<span>@service.Cost ₽</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+</div>
+
+		<sidebar>
+		<div class="sidebar-content">
+			<div class="sidebar-title">
+				<span>Услуги и цены</span>
+			</div>
+			<div class="sidebar-desc">
+				<span>
+					Выберите услугу и удобное время для визита мастера
+				</span>
+			</div>
+			<div class="sidebar-dropdown">
+				<div class="dropdown-title">
+					<span>Услуга</span>
+				</div>
+				<div id="dropdown">
+					<select id="service-select" class="filter-select" style="width:100%; margin-top:8px;">
+						@for (int i = 0; i < ViewBag.services.Count; i++)
+						{
+							MasterService service = ViewBag.services[i];
+							<option value="@service.Id&@service.DurationMinutes">@service.Name - @service.Cost ₽</option>
+						}
+					</select>
+				</div>
+			</div>
+			<div class="sidebar-time-container">
+				<span>Продолжительность</span>
+				<br>
+				<span id="duration">@ViewBag.services[0].DurationMinutes минут</span>
+			</div>
+			<div class="sidebar-button-container">
+				<button>Выбрать дату и время</button>
+			</div>
+			<div class="sidebar-warning">
+				<span>Бесплатная отмена за 24 часа до визита. Все материалы включены в стоимость.</span>
+			</div>
+		</div>
+	</sidebar>
+
+
+<script>
+	let dropdown = document.querySelector("#service-select");
+
+	dropdown.addEventListener('change', function () {
+		var getValue = this.value;
+		var duration = getValue.split("&")[1];
+		
+		document.querySelector("#duration").textContent = duration + " минут";
+	});
+</script>
